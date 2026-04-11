@@ -7,4 +7,5 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 //RUTAS, ACORDARME DE LOS GET Y POST
-$routes->get('/', 'Home::index');
+$routes->get('/', 'AutenticacionController::index');
+$routes->get('inicio', 'AutenticacionController::index');

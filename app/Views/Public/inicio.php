@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html>
-<body>
+<?= $this->extend('layouts/main') ?>
 
-<h1>Titulo ejemplo</h1>
+<?= $this->extend('layouts/navbar') ?>
 
-<p>Más texto!</p>
-
-</body>
-</html>
+<?= $this->section('content') ?>
+    <h1>Bienvenido a TyH Noticias</h1>
+    <p>Aquí se listarán las noticias con estado Publicada...</p>
+<?= $this->endSection() ?>

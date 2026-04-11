@@ -19,6 +19,6 @@ class AutenticacionController extends BaseController
 }
 
     public function index(): string{
-        return view('inicio');
+        return view('Public/inicio');
     }
 }
