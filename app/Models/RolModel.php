@@ -6,18 +6,24 @@ use CodeIgniter\Model;
 
 class RolModel extends Model
 {
-    protected $table            = 'roles';
-    protected $primaryKey       = 'id_usuario';
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    
-    public function verificarUsuarios($nombre_usuario, $clave_plana) {
-    $usuario = $this->where('nombre_usuario', $nombre_usuario)->first();
+    protected $table = 'roles';
+    protected $primaryKey = 'id_usuario'; 
+    protected $useAutoIncrement = false;
+    protected $returnType = 'array';
+    protected $allowedFields = [
+        'id_usuario',
+        'nombre_rol'
+        ];
 
-    if ($usuario && password_verify($clave_plana, $usuario['clave'])) {
-        return $usuario; // Entra
+    public function buscarRol($id_usuario, $nombre_rol){
+        return $this->where(['id_usuario' => $id_usuario,
+                             'nombre_rol' => $nombre_rol])
+                    ->first();
     }
 
-    return null; // Login errado
-}
+    public function eliminarRol($id_usuario, $nombre_rol){
+        return $this->where(['id_usuario' => $id_usuario,
+                             'nombre_rol' => $nombre_rol])
+                    ->delete();
+    }
 }

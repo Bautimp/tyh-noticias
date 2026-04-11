@@ -6,10 +6,14 @@ use CodeIgniter\Model;
 
 class UsuarioModel extends Model
 {
-    protected $table            = 'usuarios';
-    protected $primaryKey       = 'id_usuario';
+    protected $table = 'usuarios';
+    protected $primaryKey = 'id_usuario';
     protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
+    protected $returnType = 'array';
+    protected $allowedFields = [
+        'nombre_usuario', 
+        'clave'
+    ];
 
     public function verificarUsuarios($nombre_usuario, $clave) {
         $usuario = $this->where('nombre_usuario', $nombre_usuario)->first();
