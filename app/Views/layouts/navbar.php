@@ -21,6 +21,12 @@
 
                 <?php if(in_array('Validador', $roles) || in_array('Administrador', $roles)): ?>
                     <li class="nav-item mx-3 my-1 my-lg-0">
+                        <a class="btn btn-warning text-dark w-auto" href="<?= site_url('admin/noticias/crear') ?>">Historial Noticias</a>
+                    </li>
+                <?php endif; ?>
+
+                <?php if(in_array('Validador', $roles) || in_array('Administrador', $roles)): ?>
+                    <li class="nav-item mx-3 my-1 my-lg-0">
                         <a class="btn btn-warning text-dark w-auto" href="<?= site_url('admin/noticias/pendientes') ?>">Validar Contenido</a>
                     </li>
                 <?php endif; ?>
