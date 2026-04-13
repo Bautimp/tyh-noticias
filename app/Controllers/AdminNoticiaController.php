@@ -101,12 +101,13 @@ class AdminNoticiaController extends BaseController
 
     // --- PANEL DEL VALIDADOR (Validar / Publicar) ---
 
-    public function validar()
-    {
-        $noticiaModel = new NoticiaModel();
+    public function validar(){
+        $noticiaModel = new \App\Models\NoticiaModel();
         
-        // Noticias esperando aprobación
-        $noticiasPendientes = $noticiaModel->where('estado_actual', 'Lista para Validación')->findAll();
+        // Obtenemos las noticias filtrando por estado
+        $noticiasPendientes = $noticiaModel->where('estado_actual', 'Lista para Validación')
+                                        ->orderBy('fecha_creacion', 'ASC') 
+                                        ->findAll();
 
         return view('Admin/noticia_validar', ['noticiasPendientes' => $noticiasPendientes]);
     }
