@@ -86,8 +86,15 @@ class AutenticacionController extends BaseController
 
     }
 
-    public function index(): string{
-        return view('Public/inicio');
+    public function index(){
+        $noticiaModel = new \App\Models\NoticiaModel();
+
+        // Buscamos las últimas 5 noticias mas recientes
+        $datos['noticias'] = $noticiaModel->where('estado_actual', 'Publicada')
+                                          ->orderBy('fecha_publicacion', 'DESC')
+                                          ->findAll(5);
+
+        return view('Public/inicio', $datos);
     }
 
     public function login(): string{
