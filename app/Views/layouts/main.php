@@ -16,13 +16,6 @@
     <?= $this->include('layouts/navbar') ?>
 
     <div class="container main-container">
-        <?php if(session()->getFlashdata('msg')): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <?= session()->getFlashdata('msg') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <?php endif; ?>
-
         <?= $this->renderSection('content') ?>
     </div>
 

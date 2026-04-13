@@ -15,10 +15,10 @@ class UsuarioModel extends Model
         'clave'
     ];
 
-    public function verificarUsuarios($nombre_usuario, $clave) {
+    public function verificarUsuarios($nombre_usuario, $clavePlana) {
         $usuario = $this->where('nombre_usuario', $nombre_usuario)->first();
 
-        if ($usuario && password_verify($clave, $usuario['clave'])) {
+        if ($usuario && password_verify($clavePlana, $usuario['clave'])) {
             return $usuario; // Entra
         }
 
