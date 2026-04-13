@@ -16,7 +16,7 @@
                     </div>
                 <?php endif; ?>
 
-                <form action="<?= site_url('registro') ?>" method="post">
+                <form action="<?= base_url('registro') ?>" method="post">
                     <?= csrf_field() ?> 
                     
                     <div class="mb-3">
@@ -40,7 +40,7 @@
                 </form>
                 
                 <div class="text-center mt-3">
-                    <a href="<?= site_url('login') ?>">¿Ya tienes cuenta? Inicia sesión aquí</a>
+                    <a href="<?= base_url('login') ?>">¿Ya tienes cuenta? Inicia sesión aquí</a>
                 </div>
                 
             </div>

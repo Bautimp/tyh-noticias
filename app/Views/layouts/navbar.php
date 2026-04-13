@@ -33,9 +33,12 @@
             <ul class="navbar-nav">
                 <?php if(session()->get('logueado')): ?>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDrop" role="button" data-bs-toggle="dropdown">
-                            Hola, <?= session()->get('nombre_usuario') ?> (<?= session()->get('rol') ?>)
-                        </a>
+                        <?php if(session()->get('logueado')): ?>
+                            <span class="nav-link">Hola, <?= session()->get('nombre_usuario') ?></span>
+                        <?php else: ?>
+                            <span class="nav-link">Modo Invitado</span>
+                            <a href="<?= base_url('login') ?>" class="btn btn-primary btn-sm">Iniciar Sesión</a>
+                        <?php endif; ?>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="<?= base_url('logout') ?>">Cerrar Sesión</a></li>
                         </ul>

@@ -38,8 +38,18 @@
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-dark">Ingresar</button>
                     </div>
-                </form>
+                </form> <div class="text-center mt-3 mb-3">
+                    <a href="<?= base_url('registro') ?>" class="text-decoration-none">¿No tienes cuenta? Regístrate aquí</a>
                 </div>
+
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="<?= base_url('login/invitado') ?>" class="btn btn-outline-secondary">
+                        <i class="fas fa-user-secret"></i> Ingresar como Invitado
+                    </a>
+                </div>
+                
+            </div>
         </div>
     </div>
 </div>

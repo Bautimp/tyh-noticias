@@ -74,6 +74,18 @@ class AutenticacionController extends BaseController
         }
     }
 
+    public function invitado(){
+
+        $datosSesion = [
+                'nombre_usuario' => "Invitado",
+                'logueado'       => false,
+                'roles'          => ['Lector']
+            ];
+            session()->set($datosSesion);
+            return redirect()->to('inicio')->with('msg', '¡Bienvenido de nuevo!');
+
+    }
+
     public function index(): string{
         return view('Public/inicio');
     }
