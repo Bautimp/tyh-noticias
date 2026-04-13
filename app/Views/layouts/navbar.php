@@ -15,13 +15,13 @@
             <ul class="navbar-nav mx-auto align-items-end">
                 <?php if(in_array('Editor', $roles) || in_array('Administrador', $roles)): ?>
                     <li class="nav-item mx-3 my-1 my-lg-0">
-                        <a class="btn btn-primary text-white w-auto" href="<?= site_url('admin/noticias/crear') ?>">Redactar Noticia</a>
+                        <a class="btn btn-primary text-white w-auto" href="<?= site_url('admin/noticias/redactar') ?>">Redactar Noticia</a>
                     </li>
                 <?php endif; ?>
 
                 <?php if(in_array('Validador', $roles) || in_array('Administrador', $roles)): ?>
                     <li class="nav-item mx-3 my-1 my-lg-0">
-                        <a class="btn btn-warning text-dark w-auto" href="<?= site_url('admin/noticias/crear') ?>">Historial Noticias</a>
+                        <a class="btn btn-warning text-dark w-auto" href="<?= site_url('admin/noticias/historial') ?>">Historial Noticias</a>
                     </li>
                 <?php endif; ?>
 

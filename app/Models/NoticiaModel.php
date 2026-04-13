@@ -13,8 +13,7 @@ class NoticiaModel extends Model
     protected $allowedFields = [
         'id_usuario', 
         'titulo', 
-        'resumen', 
-        'contenido', 
+        'descripcion', 
         'imagen', 
         'estado_actual'
     ];

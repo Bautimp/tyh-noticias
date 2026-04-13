@@ -6,7 +6,7 @@
         <h2 class="mb-0">Mis Noticias (Editor)</h2>
     </div>
     <div class="col-md-4 text-md-end mt-3 mt-md-0">
-        <a href="<?= site_url('admin/noticias/nueva') ?>" class="btn btn-success fw-bold">
+        <a href="<?= site_url('admin/noticias/crear') ?>" class="btn btn-success fw-bold">
             <i class="fas fa-plus"></i> Crear Nueva Noticia
         </a>
     </div>
@@ -24,8 +24,8 @@
                         <div>
                             <h5 class="mb-1"><?= esc($noticia['titulo']) ?></h5>
                             <small class="text-muted">Estado actual: </small>
-                            <span class="badge <?= $noticia['estado'] == 'Para Corrección' ? 'bg-danger' : 'bg-secondary' ?>">
-                                <?= esc($noticia['estado']) ?>
+                            <span class="badge <?= $noticia['estado_actual'] == 'Para Corrección' ? 'bg-danger' : 'bg-secondary' ?>">
+                                <?= esc($noticia['estado_actual']) ?>
                             </span>
                         </div>
                         <div>

@@ -13,8 +13,8 @@ $routes->get('login/invitado', 'AutenticacionController::invitado');
 $routes->get('registro', 'AutenticacionController::registro'); 
 $routes->post('registro', 'AutenticacionController::registrar');
 $routes->get('logout', 'AutenticacionController::logout');
+$routes->get('/', 'AutenticacionController::invitado');
 $routes->get('inicio', 'AutenticacionController::index');
-$routes->get('/', 'AutenticacionController::index');
 
 // Rutas de Administración
 $routes->group('admin', function($routes) {

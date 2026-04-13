@@ -15,7 +15,7 @@
                     <div class="card-body">
                         <h4 class="card-title fw-bold"><?= esc($noticia['titulo']) ?></h4>
                         <p class="card-text text-secondary">
-                            <?= esc(substr($noticia['cuerpo'], 0, 200)) ?>...
+                            <?= esc(substr($noticia['descripcion'], 0, 200)) ?>...
                         </p>
                         <a href="<?= site_url('noticia/' . $noticia['id_noticia']) ?>" class="btn btn-outline-primary btn-sm">Leer nota completa</a>
                     </div>

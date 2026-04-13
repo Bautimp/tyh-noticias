@@ -15,12 +15,28 @@ class RolModel extends Model
         'nombre_rol'
         ];
 
+    public function asignarRolUsuario($idUsuario, $nombre_rol){
+        $rolExistente = $this->buscarRol($idUsuario, $nombre_rol);
+
+        if ($rolExistente) {
+            return false; // Ya tiene ese rol
+        } else {
+            
+            $datos = [
+                'id_usuario' => $idUsuario,
+                'nombre_rol' => $nombre_rol
+            ];
+            
+            return $this->insert($datos);
+        }
+    }
+        
     public function obtenerRoles($id_usuario) {
-        $rolModel = new \App\Models\RolModel();
 
-        $resultados = $rolModel->where('id_usuario', $id_usuario)->findAll();
+        $resultados = $this->where('id_usuario', $id_usuario)
+                           ->orderBy('nombre_rol', 'DESC')
+                           ->findAll();
 
-        // Si no tiene roles asigna rol Lector
         if (empty($resultados)) {
             return ['Lector'];
         }

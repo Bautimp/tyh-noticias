@@ -16,7 +16,7 @@
                     <div class="card-body">
                         <h4 class="card-title"><?= esc($noticia['titulo']) ?></h4>
                         <p class="card-text text-secondary mb-4">
-                            <?= esc(substr($noticia['cuerpo'], 0, 150)) ?>...
+                            <?= esc(substr($noticia['descripcion'], 0, 150)) ?>...
                         </p>
                         
                         <form action="<?= site_url('admin/noticias/procesar-validacion') ?>" method="post" class="bg-light p-3 rounded">

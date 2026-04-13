@@ -7,13 +7,26 @@
     </div>
 </div>
 
+                <?php if (session()->getFlashdata('msg')): ?>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <?= session()->getFlashdata('msg') ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (session()->getFlashdata('error')): ?>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <?= session()->getFlashdata('error') ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <?php endif; ?>
+
 <div class="card shadow-sm border-0">
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead class="table-dark">
                     <tr>
-                        <th>ID</th>
                         <th>Nombre de Usuario</th>
                         <th>Roles Actuales</th>
                         <th>Asignar Nuevo Rol</th>
@@ -23,7 +36,6 @@
                     <?php if(!empty($usuarios)): ?>
                         <?php foreach($usuarios as $usuario): ?>
                         <tr>
-                            <td><?= $usuario['id_usuario'] ?></td>
                             <td class="fw-bold"><?= esc($usuario['nombre_usuario']) ?></td>
                             <td>
                                 <?php if(!empty($usuario['roles'])): ?>
@@ -38,7 +50,7 @@
                                 <form action="<?= site_url('admin/usuarios/asignar-rol') ?>" method="post" class="d-flex">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="id_usuario" value="<?= $usuario['id_usuario'] ?>">
-                                    <select name="id_rol" class="form-select form-select-sm me-2" required>
+                                    <select name="nombre_rol" class="form-select form-select-sm me-2" required>
                                         <option value="" disabled selected>Seleccione...</option>
                                         <?php foreach($rolesDisponibles as $rolDisp): ?>
                                             <option value="<?= $rolDisp?>"><?= esc($rolDisp) ?></option>

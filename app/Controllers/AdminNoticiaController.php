@@ -9,8 +9,7 @@ use App\Models\HistorialModel;
 
 class AdminNoticiaController extends BaseController
 {
-    public function gestionUsuarios()
-    {
+    public function gestionUsuarios(){
         $usuarioModel = new UsuarioModel();
         $rolModel = new RolModel();
 
@@ -24,78 +23,76 @@ class AdminNoticiaController extends BaseController
 
         $data = [
             'usuarios'         => $usuarios,
-            'rolesDisponibles' => ['Lector','Editor','Validador','Administrador']
+            'rolesDisponibles' => ['Editor','Validador','Administrador']
         ];
 
         return view('Admin/gestion_usuarios', $data);
     }
 
-    public function asignarRol()
-    {
+    public function asignarRol(){
         $rolModel = new RolModel();
         $idUsuario = $this->request->getPost('id_usuario');
-        $idRol = $this->request->getPost('id_rol');
+        $nombre_rol = $this->request->getPost('nombre_rol');
 
+        $asignacion = $rolModel->asignarRolUsuario($idUsuario, $nombre_rol);
         // Insertamos en la tabla asociativa (pivote)
-        $rolModel->asignarRolUsuario($idUsuario, $idRol);
-
-        return redirect()->back()->with('msg', 'Rol asignado correctamente');
+        if($asignacion == false){
+            return redirect()->back()->with('error', 'El usuario ya tiene ese rol');
+        }elseif(isset($asignacion)){
+            return redirect()->back()->with('msg', 'Rol asignado correctamente');
+        }
+        return redirect()->back()->with('error', 'No se ha podido asignar el Rol');
     }
 
     // --- PANEL DEL EDITOR (Redactar / Editar) ---
 
-    public function redactar()
-    {
+    public function redactar(){
         $noticiaModel = new NoticiaModel();
         $idUsuario = session()->get('id_usuario');
 
         // Solo vemos noticias propias que necesiten acción del editor
-        $noticiasEditor = $noticiaModel->whereIn('estado', ['Borrador', 'Para Corrección'])
+        $noticiasEditor = $noticiaModel->whereIn('estado_actual', ['Borrador', 'Para Corrección'])
                                        ->where('id_usuario', $idUsuario)
                                        ->findAll();
 
         return view('Admin/noticia_redactar', ['noticiasEditor' => $noticiasEditor]);
     }
 
-    public function crear()
-    {
+    public function crear(){
         // Retorna la vista del formulario vacío para una nueva noticia
         return view('Admin/formulario_noticia');
     }
 
-    public function editar($id)
-    {
+    public function editar($id){
         $noticiaModel = new NoticiaModel();
         $noticia = $noticiaModel->find($id);
 
-        // Regla: Una noticia Publicada no puede modificarse
-        if ($noticia['estado'] == 'Publicada') {
+        if ($noticia['estado_actual'] == 'Publicada') {
             return redirect()->back()->with('error', 'Las noticias publicadas no pueden ser modificadas.');
         }
 
         return view('Admin/formulario_noticia', ['noticia' => $noticia]);
     }
 
-    public function guardar()
-    {
+    public function guardar(){
         $noticiaModel = new NoticiaModel();
-        $id = $this->request->getPost('id_noticia');
+        $id_noticia = $this->request->getPost('id_noticia');
+        $estado = $this->request->getPost('estado');
         
         $datos = [
             'titulo'     => $this->request->getPost('titulo'),
-            'cuerpo'     => $this->request->getPost('cuerpo'),
+            'descripcion'     => $this->request->getPost('descripcion'),
             'id_usuario' => session()->get('id_usuario'),
-            // Al guardar, el editor elige si queda en Borrador o pasa a Validación
-            'estado'     => $this->request->getPost('estado') 
+            'estado_actual'=> $estado
         ];
 
-        if ($id) {
+        if ($id_noticia) {
             // Si es una edición (venía de Para Corrección), actualizamos
-            $noticiaModel->update($id, $datos);
+            $noticiaModel->update($id_noticia, $datos);
             $mensaje = 'Noticia actualizada';
         } else {
             // Si es nueva
-            $id = $noticiaModel->insert($datos);
+            $id_noticia = $noticiaModel->insert($datos);
             $mensaje = 'Noticia creada';
         }
 
@@ -109,7 +106,7 @@ class AdminNoticiaController extends BaseController
         $noticiaModel = new NoticiaModel();
         
         // Noticias esperando aprobación
-        $noticiasPendientes = $noticiaModel->where('estado', 'Lista para Validación')->findAll();
+        $noticiasPendientes = $noticiaModel->where('estado_actual', 'Lista para Validación')->findAll();
 
         return view('Admin/noticia_validar', ['noticiasPendientes' => $noticiasPendientes]);
     }
@@ -123,7 +120,7 @@ class AdminNoticiaController extends BaseController
         $nuevoEstado = $this->request->getPost('nuevo_estado');
         $noticiaActual = $noticiaModel->find($id);
 
-        $datosUpdate = ['estado' => $nuevoEstado];
+        $datosUpdate = ['estado_actual' => $nuevoEstado];
 
         // Regla: Si pasa a Publicada, se asigna fecha automática
         if ($nuevoEstado == 'Publicada') {
@@ -138,7 +135,7 @@ class AdminNoticiaController extends BaseController
             'usuario_id'      => session()->get('id_usuario'),
             'fecha_hora'      => date('Y-m-d H:i:s'),
             'accion_realizada' => 'Validación de contenido',
-            'estado_anterior'  => $noticiaActual['estado'],
+            'estado_anterior'  => $noticiaActual['estado_actual'],
             'estado_nuevo'     => $nuevoEstado
         ]);
 
