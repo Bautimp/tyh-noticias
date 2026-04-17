@@ -132,8 +132,8 @@ class AdminNoticiaController extends BaseController
 
         // Registrar en Historial
         $modelHistorial->save([
-            'noticia_id'      => $id,
-            'usuario_id'      => session()->get('id_usuario'),
+            'id_noticia'      => $id,
+            'id_usuario'      => session()->get('id_usuario'),
             'fecha_hora'      => date('Y-m-d H:i:s'),
             'accion_realizada' => 'Validación de contenido',
             'estado_anterior'  => $noticiaActual['estado_actual'],
