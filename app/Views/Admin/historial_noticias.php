@@ -50,7 +50,7 @@
                         <tbody>
                             <?php foreach($historial as $registro): ?>
                                 <tr>
-                                    <td><?= esc($registro['fecha_cambio']) ?></td>
+                                    <td><?= esc($registro['fecha']) ?></td>
                                     <td><span class="badge bg-secondary"><?= esc($registro['estado_anterior'] ?? 'N/A') ?></span></td>
                                     <td><span class="badge bg-primary"><?= esc($registro['estado_nuevo']) ?></span></td>
                                     <td><?= esc($registro['id_usuario']) ?></td>

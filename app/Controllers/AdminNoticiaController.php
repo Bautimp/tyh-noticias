@@ -156,8 +156,8 @@ class AdminNoticiaController extends BaseController
         $data = ['todasLasNoticias' => $todas];
 
         if ($idNoticia) {
-            $data['historial'] = $historialModel->where('noticia_id', $idNoticia)
-                                                ->orderBy('fecha_hora', 'DESC')
+            $data['historial'] = $historialModel->where('id_noticia', $idNoticia)
+                                                ->orderBy('fecha', 'DESC')
                                                 ->findAll();
         }
 
