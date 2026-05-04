@@ -51,9 +51,7 @@ class AdminNoticiaController extends BaseController
         $idUsuario = session()->get('id_usuario');
 
         // Solo vemos noticias propias que necesiten acción del editor
-        $noticiasEditor = $noticiaModel->whereIn('estado_actual', ['Borrador', 'Para Corrección'])
-                                       ->where('id_usuario', $idUsuario)
-                                       ->findAll();
+        $noticiasEditor = $noticiaModel->obtenerBorradores($idUsuario);
 
         return view('Admin/noticia_redactar', ['noticiasEditor' => $noticiasEditor]);
     }
@@ -105,9 +103,7 @@ class AdminNoticiaController extends BaseController
         $noticiaModel = new \App\Models\NoticiaModel();
         
         // Obtenemos las noticias filtrando por estado
-        $noticiasPendientes = $noticiaModel->where('estado_actual', 'Lista para Validación')
-                                        ->orderBy('fecha_creacion', 'ASC') 
-                                        ->findAll();
+        $noticiasPendientes = $noticiaModel->obtenerNoticiasValidar();
 
         return view('Admin/noticia_validar', ['noticiasPendientes' => $noticiasPendientes]);
     }
@@ -125,7 +121,7 @@ class AdminNoticiaController extends BaseController
 
         // Regla: Si pasa a Publicada, se asigna fecha automática
         if ($nuevoEstado == 'Publicada') {
-            $datosUpdate['fecha_publicacion'] = date('Y-m-d H:i:s');
+            $datosUpdate['fecha_publicacion'] = date();
         }
 
         $noticiaModel->update($id, $datosUpdate);
@@ -133,8 +129,8 @@ class AdminNoticiaController extends BaseController
         // Registrar en Historial
         $modelHistorial->save([
             'id_noticia'      => $id,
-            'id_usuario'      => session()->get('id_usuario'),
-            'fecha_hora'      => date('Y-m-d H:i:s'),
+            'usuario'      => session()->get('id_usuario'),
+            'fecha_hora'      => date(),
             'accion_realizada' => 'Validación de contenido',
             'estado_anterior'  => $noticiaActual['estado_actual'],
             'estado_nuevo'     => $nuevoEstado
@@ -156,9 +152,7 @@ class AdminNoticiaController extends BaseController
         $data = ['todasLasNoticias' => $todas];
 
         if ($idNoticia) {
-            $data['historial'] = $historialModel->where('id_noticia', $idNoticia)
-                                                ->orderBy('fecha', 'DESC')
-                                                ->findAll();
+            $data['historial'] = $historialModel->obtenerHistorialNoticia($idNoticia);
         }
 
         return view('Admin/historial_noticias', $data);

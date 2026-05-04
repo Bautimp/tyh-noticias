@@ -104,4 +104,35 @@ class AutenticacionController extends BaseController
     public function registro(): string {
         return view('Autenticacion/registro');
     }
+
+    public function verificarRolAdmin(){
+        $rolModel = new \App\Models\rolModel();
+        $idUsuario = session()->get('id_usuario');
+        $rolesUsuario = $rolModel->obtenerRoles($idUsuario);
+
+        switch(uri_string()){
+            case "admin/noticia_redactar":
+                $rolNecesario = "Editor";
+                break;
+
+            case "admin/noticia_validar":
+                $rolNecesario = "Editor";
+                break;
+            
+            case "admin/formulario_noticia":
+                $rolNecesario = "Editor";
+                break;
+            
+            case "admin/historial_noticias":
+                $rolNecesario = "Validador";
+        }
+
+        // Si el usuario tiene alguno de los roles necesarios O es administrador
+        if((in_array($rolNecesario, $rolesUsuario)) || in_array("Administrador", $rolesUsuario)){
+                
+        }
+    }
+
+
+
 }

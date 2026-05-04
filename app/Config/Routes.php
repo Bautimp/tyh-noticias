@@ -17,6 +17,8 @@ $routes->get('/', 'AutenticacionController::invitado');
 $routes->get('inicio', 'AutenticacionController::index');
 
 // Rutas de Administración
+$routes->get('admin/', 'AutenticacionController::verificarRolAdmin');
+
 $routes->group('admin', function($routes) {
     $routes->get('usuarios', 'AdminNoticiaController::gestionUsuarios');
     $routes->post('usuarios/asignar-rol', 'AdminNoticiaController::asignarRol');
