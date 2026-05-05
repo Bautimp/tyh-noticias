@@ -121,7 +121,7 @@ class AdminNoticiaController extends BaseController
 
         // Regla: Si pasa a Publicada, se asigna fecha automática
         if ($nuevoEstado == 'Publicada') {
-            $datosUpdate['fecha_publicacion'] = date();
+            $datosUpdate['fecha_publicacion'] = date('Y-m-d H:i:s');
         }
 
         $noticiaModel->update($id, $datosUpdate);
@@ -129,8 +129,8 @@ class AdminNoticiaController extends BaseController
         // Registrar en Historial
         $modelHistorial->save([
             'id_noticia'      => $id,
-            'usuario'      => session()->get('id_usuario'),
-            'fecha_hora'      => date(),
+            'id_usuario'      => session()->get('id_usuario'),
+            'fecha_hora'      => date('Y-m-d H:i:s'),
             'accion_realizada' => 'Validación de contenido',
             'estado_anterior'  => $noticiaActual['estado_actual'],
             'estado_nuevo'     => $nuevoEstado
