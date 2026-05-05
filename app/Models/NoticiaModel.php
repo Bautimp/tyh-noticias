@@ -15,16 +15,27 @@ class NoticiaModel extends Model
         'titulo', 
         'descripcion', 
         'imagen', 
-        'estado_actual'
+        'estado_actual',
+        'fecha_publicacion'
     ];
 
     //Métodos
 
     // Trae las noticias publicadas
     public function obtenerNoticiasPublicadas(){
+        $this->updateNoticiasExpiradas();
         return $this->where('estado_actual', 'Publicada')
                     ->orderBy('fecha_publicacion', 'DESC')
-                    ->findAll();
+                    ->findAll(5);
+    }
+
+    public function updateNoticiasExpiradas(){
+        $fechaLimite = date('Y-m-d H:i:s', strtotime('-5 days'));
+
+        return $this->where('estado_actual', 'Publicada')
+                    ->where('fecha_publicacion <=', $fechaLimite)
+                    ->set(['estado_actual' => 'Expirada'])
+                    ->update();
     }
 
     // Traer noticias que estén en el borrador

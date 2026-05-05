@@ -90,9 +90,7 @@ class AutenticacionController extends BaseController
         $noticiaModel = new \App\Models\NoticiaModel();
 
         // Buscamos las últimas 5 noticias mas recientes
-        $datos['noticias'] = $noticiaModel->where('estado_actual', 'Publicada')
-                                          ->orderBy('fecha_publicacion', 'DESC')
-                                          ->findAll(5);
+        $datos['noticias'] = $noticiaModel->obtenerNoticiasPublicadas();
 
         return view('Public/inicio', $datos);
     }

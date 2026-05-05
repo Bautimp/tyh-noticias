@@ -108,18 +108,17 @@ class AdminNoticiaController extends BaseController
         return view('Admin/noticia_validar', ['noticiasPendientes' => $noticiasPendientes]);
     }
 
-    public function procesarValidacion()
-    {
+    public function procesarValidacion(){
         $noticiaModel = new NoticiaModel();
-        $modelHistorial = new HistorialModel();
+        $historialModel = new HistorialModel();
 
         $id = $this->request->getPost('id_noticia');
         $nuevoEstado = $this->request->getPost('nuevo_estado');
         $noticiaActual = $noticiaModel->find($id);
 
-        $datosUpdate = ['estado_actual' => $nuevoEstado];
+        $datosUpdate['estado_actual'] = $nuevoEstado;
 
-        // Regla: Si pasa a Publicada, se asigna fecha automática
+        // si pasa a Publicada, se asigna fecha de publicación
         if ($nuevoEstado == 'Publicada') {
             $datosUpdate['fecha_publicacion'] = date('Y-m-d H:i:s');
         }
@@ -127,7 +126,7 @@ class AdminNoticiaController extends BaseController
         $noticiaModel->update($id, $datosUpdate);
 
         // Registrar en Historial
-        $modelHistorial->save([
+        $historialModel->save([
             'id_noticia'      => $id,
             'id_usuario'      => session()->get('id_usuario'),
             'fecha_hora'      => date('Y-m-d H:i:s'),
