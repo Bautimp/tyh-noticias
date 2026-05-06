@@ -60,6 +60,10 @@ $estado    = old('estado_actual', $esEdicion ? $noticia['estado_actual'] : 'Borr
 
             <div class="row mt-5">
                 <div class="col-12 text-end bg-light p-3 rounded">
+                    <button type="submit" name="estado" value="Anulada" class="btn btn-danger btn-lg me-2">
+                        <i class="fas fa-save me-1"></i> Anular noticia
+                    </button>
+
                     <button type="submit" name="estado" value="Borrador" class="btn btn-secondary btn-lg me-2">
                         <i class="fas fa-save me-1"></i> Guardar Borrador
                     </button>

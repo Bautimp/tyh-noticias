@@ -74,6 +74,8 @@ class AdminNoticiaController extends BaseController
 
     public function guardar(){
         $noticiaModel = new NoticiaModel();
+        $historialModel = new HistorialModel();
+
         $id_noticia = $this->request->getPost('id_noticia');
         $estado = $this->request->getPost('estado');
         
@@ -83,6 +85,19 @@ class AdminNoticiaController extends BaseController
             'id_usuario' => session()->get('id_usuario'),
             'estado_actual'=> $estado
         ];
+
+        
+        $mensaje = 'Noticia actualizada';
+        if($id_noticia){
+            $historialModel->save([
+                'id_noticia'      => $id_noticia,
+                'id_usuario'      => session()->get('id_usuario'),
+                'fecha'      => date('Y-m-d H:i:s'),
+                'estado_anterior'  => 'Borrador',
+                'estado_nuevo'     => $estado
+            ]);
+        }
+        
 
         if ($id_noticia) {
             // Si es una edición (venía de Para Corrección), actualizamos
@@ -95,6 +110,7 @@ class AdminNoticiaController extends BaseController
         }
 
         return redirect()->to('/admin/noticias/redactar')->with('msg', $mensaje);
+        
     }
 
     // --- PANEL DEL VALIDADOR (Validar / Publicar) ---
@@ -129,8 +145,7 @@ class AdminNoticiaController extends BaseController
         $historialModel->save([
             'id_noticia'      => $id,
             'id_usuario'      => session()->get('id_usuario'),
-            'fecha_hora'      => date('Y-m-d H:i:s'),
-            'accion_realizada' => 'Validación de contenido',
+            'fecha'      => date('Y-m-d H:i:s'),
             'estado_anterior'  => $noticiaActual['estado_actual'],
             'estado_nuevo'     => $nuevoEstado
         ]);

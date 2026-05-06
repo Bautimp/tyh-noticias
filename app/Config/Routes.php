@@ -24,8 +24,8 @@ $routes->group('admin', function($routes) {
     $routes->post('usuarios/asignar-rol', 'AdminNoticiaController::asignarRol');
         
     // Gestión de Noticias (Editor)
-    $routes->get('noticias/redactar', 'AdminNoticiaController::redactar', ['filter' => 'tieneRol:Editor:']);
-    $routes->get('noticias/crear', 'AdminNoticiaController::crear', ['filter' => 'tieneRol:Editor:']);
+    $routes->get('noticias/redactar', 'AdminNoticiaController::redactar', ['filter' => 'tieneRol:Editor']);
+    $routes->get('noticias/crear', 'AdminNoticiaController::crear', ['filter' => 'tieneRol:Editor']);
     $routes->post('noticias/guardar', 'AdminNoticiaController::guardar', ['filter' => 'tieneRol:Editor']);
     $routes->get('noticias/editar/(:num)', 'AdminNoticiaController::editar/$1', ['filter' => 'tieneRol:Editor']);
         
