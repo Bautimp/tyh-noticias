@@ -78,42 +78,63 @@ class AdminNoticiaController extends BaseController
 
         $id_noticia = $this->request->getPost('id_noticia');
         $estado = $this->request->getPost('estado');
-        
+
         $datos = [
-            'titulo'     => $this->request->getPost('titulo'),
-            'descripcion'     => $this->request->getPost('descripcion'),
-            'id_usuario' => session()->get('id_usuario'),
-            'estado_actual'=> $estado
+            'titulo'        => $this->request->getPost('titulo'),
+            'descripcion'   => $this->request->getPost('descripcion'),
+            'id_usuario'    => session()->get('id_usuario'),
+            'estado_actual' => $estado
         ];
 
+        // CONTROLES IMAGEN
+        $img = $this->request->getFile('imagen');
         
-        $mensaje = 'Noticia actualizada';
-        if($id_noticia){
-            $historialModel->save([
-                'id_noticia'      => $id_noticia,
-                'id_usuario'      => session()->get('id_usuario'),
-                'fecha'      => date('Y-m-d H:i:s'),
-                'estado_anterior'  => 'Borrador',
-                'estado_nuevo'     => $estado
-            ]);
-        }
-        
+        if ($img && $img->isValid() && !$img->hasMoved()) {
+            // extensión 
+            $ext = $img->getExtension();
+            $tiposValidos = ['jpg', 'png', 'JPG', 'PNG'];
 
+            if (in_array($ext, $tiposValidos)) {
+                $nombreImagen = $img->getRandomName();
+
+                if ($img->move(FCPATH . 'uploads/noticias', $nombreImagen)) {
+                    $datos['imagen'] = $nombreImagen;
+                }
+            }
+        }
+
+        // HISTORIAL según si es noticia nueva
         if ($id_noticia) {
-            // Si es una edición (venía de Para Corrección), actualizamos
-            $noticiaModel->update($id_noticia, $datos);
-            $mensaje = 'Noticia actualizada';
+            $noticiaPrevia = $noticiaModel->find($id_noticia);
+            
+            if ($noticiaModel->update($id_noticia, $datos)) {
+                $historialModel->save([
+                    'id_noticia'      => $id_noticia,
+                    'id_usuario'      => session()->get('id_usuario'),
+                    'fecha'           => date('Y-m-d H:i:s'),
+                    'estado_anterior' => $noticiaPrevia['estado_actual'],
+                    'estado_nuevo'    => $estado
+                ]);
+                $mensaje = 'Noticia actualizada correctamente';
+            }
         } else {
-            // Si es nueva
-            $id_noticia = $noticiaModel->insert($datos);
-            $mensaje = 'Noticia creada';
+            // Es nueva noticia insert
+            $nuevoId = $noticiaModel->insert($datos);
+            if ($nuevoId) {
+                $historialModel->save([
+                    'id_noticia'      => $nuevoId,
+                    'id_usuario'      => session()->get('id_usuario'),
+                    'fecha'           => date('Y-m-d H:i:s'),
+                    'estado_anterior' => 'Borrador',
+                    'estado_nuevo'    => $estado
+                ]);
+                $mensaje = 'Noticia creada correctamente';
+            }
         }
 
         return redirect()->to('/admin/noticias/redactar')->with('msg', $mensaje);
-        
     }
 
-    // --- PANEL DEL VALIDADOR (Validar / Publicar) ---
 
     public function validar(){
         $noticiaModel = new \App\Models\NoticiaModel();
@@ -153,10 +174,7 @@ class AdminNoticiaController extends BaseController
         return redirect()->to('/admin/noticias/pendientes')->with('msg', 'Validación procesada');
     }
 
-    // --- HISTORIAL ---
-
-    public function historial()
-    {
+    public function historial(){
         $noticiaModel = new NoticiaModel();
         $historialModel = new HistorialModel();
 
@@ -170,5 +188,19 @@ class AdminNoticiaController extends BaseController
         }
 
         return view('Admin/historial_noticias', $data);
+    }
+
+    public function detalle($id){
+        $noticiaModel = new \App\Models\NoticiaModel();
+        
+        // Buscamos la noticia por su ID
+        $noticia = $noticiaModel->find($id);
+
+        // Verificación de seguridad: si no existe o no está publicada, error 404
+        if (!$noticia || $noticia['estado_actual'] !== 'Publicada') {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound("La noticia no existe o no está disponible.");
+        }
+
+        return view('public/noticia_detalle', ['noticia' => $noticia]);
     }
 }

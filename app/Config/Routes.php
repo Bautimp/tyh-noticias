@@ -15,7 +15,7 @@ $routes->post('registro', 'AutenticacionController::registrar');
 $routes->get('logout', 'AutenticacionController::logout');
 $routes->get('/', 'AutenticacionController::invitado');
 $routes->get('inicio', 'AutenticacionController::index');
-
+$routes->get('noticia/(:num)', 'AdminNoticiaController::detalle/$1');
 // Rutas de Administración
 
 
