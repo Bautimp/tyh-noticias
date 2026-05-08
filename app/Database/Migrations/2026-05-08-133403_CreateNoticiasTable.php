@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class CreateTyHNoticiasTables extends Migration
 {
@@ -56,7 +57,7 @@ class CreateTyHNoticiasTables extends Migration
             ],
             'fecha_creacion' => [
                 'type'    => 'TIMESTAMP',
-                'default' => 'current_timestamp()',
+                'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
             'fecha_publicacion' => [
                 'type' => 'TIMESTAMP',
@@ -104,7 +105,7 @@ class CreateTyHNoticiasTables extends Migration
             ],
             'fecha' => [
                 'type'    => 'TIMESTAMP',
-                'default' => 'current_timestamp()',
+                'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
             'estado_anterior' => [
                 'type'       => 'ENUM',
