@@ -88,9 +88,16 @@ class AdminNoticiaController extends BaseController
 
         // CONTROLES IMAGEN
         $img = $this->request->getFile('imagen');
-        
+
         if ($img && $img->isValid() && !$img->hasMoved()) {
-            // extensión 
+            
+            // 1. Control de Tamaño (5MB = 5 * 1024 * 1024 bytes)
+            $maxSize = 5 * 1024 * 1024; 
+            if ($img->getSize() > $maxSize) {
+                return redirect()->back()->withInput()->with('error', 'La imagen supera el límite de 5MB.');
+            }
+
+            // 2. Control de Extensión
             $ext = $img->getExtension();
             $tiposValidos = ['jpg', 'png', 'JPG', 'PNG'];
 
@@ -99,7 +106,11 @@ class AdminNoticiaController extends BaseController
 
                 if ($img->move(FCPATH . 'uploads/noticias', $nombreImagen)) {
                     $datos['imagen'] = $nombreImagen;
+                }else{
+                    return redirect()->back()->withInput()->with('error', 'Error al mover la imagen');
                 }
+            }else{
+                return redirect()->back()->withInput()->with('error', 'La imagen es inválida.');
             }
         }
 
@@ -196,7 +207,7 @@ class AdminNoticiaController extends BaseController
         // Buscamos la noticia por su ID
         $noticia = $noticiaModel->find($id);
 
-        // Verificación de seguridad: si no existe o no está publicada, error 404
+        // Verificación no existe o no está publicada
         if (!$noticia || $noticia['estado_actual'] !== 'Publicada') {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound("La noticia no existe o no está disponible.");
         }
