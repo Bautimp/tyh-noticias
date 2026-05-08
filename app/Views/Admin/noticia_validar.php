@@ -16,8 +16,17 @@
                     <div class="card-body">
                         <h4 class="card-title"><?= esc($noticia['titulo']) ?></h4>
                         <p class="card-text text-secondary mb-4">
-                            <?= esc(substr($noticia['descripcion'], 0, 300)) ?>...
+                            <?= esc(substr($noticia['descripcion'], 0, 1000)) ?>...
                         </p>
+                        
+                        <?php if (!empty($noticia['imagen'])): ?>
+                            <div class="mb-4 text-center">
+                                <img src="<?= base_url('uploads/noticias/' . $noticia['imagen']) ?>" 
+                                    class="img-fluid rounded shadow-sm" 
+                                    alt="<?= esc($noticia['titulo']) ?>"
+                                    style="max-height: 500px; width: 100%; object-fit: cover;">
+                            </div>
+                        <?php endif; ?>
                         
                         <form action="<?= site_url('admin/noticias/procesar-validacion') ?>" method="post" class="bg-light p-3 rounded">
                             <?= csrf_field() ?>
