@@ -1,3 +1,31 @@
+Pasos para la instalación y ejecución del Proyecto Integrador (Parte 1)
+
+Requisitos previos
+  XAMPP instalado con PHP 8.1 o superior.
+  Extensión Intl habilitada:
+    En el Panel de Control de XAMPP, haz clic en Config junto a Apache y abre php.ini.
+    Busca la línea ;extension=intl y quita el punto y coma (;) del principio.
+    Guarda el archivo y reinicia Apache.
+
+Preparación de Archivos
+  Descarga el archivo .rar por medio de la tarea en el classroom o  en el repositorio de GitHub y descomprímelo.
+  Mueve la carpeta del proyecto a C:\xampp\htdocs\tyh-noticias.
+
+Configuración de la Base de Datos
+  Abre phpMyAdmin (http://localhost/phpmyadmin).	
+  Crea una nueva base de datos llamada tyh-noticias con el cotejamiento utf8mb4_general_ci.
+
+Variables de Entorno (.env)
+  En la raíz del proyecto, busca el archivo llamado env y cámbiale el nombre a .env.
+
+Construcción Automática del Sistema
+  Abre una terminal (CMD, PowerShell o Git Bash) dentro de la carpeta del proyecto y ejecuta el siguiente comando para crear automáticamente todas las tablas (usuarios, noticias, roles e historial) e inserta los datos de prueba:
+    Bash
+    php spark migrate:refresh --seed MainSeeder
+
+Acceso al sistema
+  Una vez finalizados los pasos anteriores, abre tu navegador e ingresa a: http://localhost/tyh-noticias/public/
+
 # CodeIgniter 4 Framework
 
 ## What is CodeIgniter?
