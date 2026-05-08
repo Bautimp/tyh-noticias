@@ -65,8 +65,7 @@ $estilosEstados = [
                         </thead>
                         <tbody>
                             <?php foreach($historial as $registro): ?>
-                                <?php 
-                                    // Procesamos las clases de los badges antes de renderizar
+                                <?php
                                     $ant = $registro['estado_anterior'] ?? 'N/A';
                                     $nuevo = $registro['estado_nuevo'];
                                     $claseAnt = $estilosEstados[$ant] ?? 'bg-secondary';
@@ -74,13 +73,9 @@ $estilosEstados = [
                                 ?>
                                 <tr>
                                     <td class="text-nowrap"><?= esc($registro['fecha']) ?></td>
-                                    
-                                    <!-- Celda Estado Anterior -->
                                     <td>
                                         <span class="badge <?= $claseAnt ?>"><?= esc($ant) ?></span>
                                     </td>
-                                    
-                                    <!-- Celda Estado Nuevo -->
                                     <td>
                                         <span class="badge <?= $claseNuevo ?>"><?= esc($nuevo) ?></span>
                                     </td>

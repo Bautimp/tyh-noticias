@@ -35,7 +35,7 @@ class AdminNoticiaController extends BaseController
         $nombre_rol = $this->request->getPost('nombre_rol');
 
         $asignacion = $rolModel->asignarRolUsuario($idUsuario, $nombre_rol);
-        // Insertamos en la tabla asociativa (pivote)
+        // Insertamos en la tabla
         if($asignacion == false){
             return redirect()->back()->with('error', 'El usuario ya tiene ese rol');
         }elseif(isset($asignacion)){
@@ -44,13 +44,13 @@ class AdminNoticiaController extends BaseController
         return redirect()->back()->with('error', 'No se ha podido asignar el Rol');
     }
 
-    // --- PANEL DEL EDITOR (Redactar / Editar) ---
+    // Métodos de editor
 
     public function redactar(){
         $noticiaModel = new NoticiaModel();
         $idUsuario = session()->get('id_usuario');
 
-        // Solo vemos noticias propias que necesiten acción del editor
+        // Solo vemos noticias propias de este editor
         $noticiasEditor = $noticiaModel->obtenerBorradores($idUsuario);
 
         return view('Admin/noticia_redactar', ['noticiasEditor' => $noticiasEditor]);
@@ -91,13 +91,13 @@ class AdminNoticiaController extends BaseController
 
         if ($img && $img->isValid() && !$img->hasMoved()) {
             
-            // 1. Control de Tamaño (5MB = 5 * 1024 * 1024 bytes)
+            // Control del Tamaño
             $maxSize = 5 * 1024 * 1024; 
             if ($img->getSize() > $maxSize) {
                 return redirect()->back()->withInput()->with('error', 'La imagen supera el límite de 5MB.');
             }
 
-            // 2. Control de Extensión
+            // Control de la extension
             $ext = $img->getExtension();
             $tiposValidos = ['jpg', 'png', 'JPG', 'PNG'];
 
@@ -129,7 +129,7 @@ class AdminNoticiaController extends BaseController
                 $mensaje = 'Noticia actualizada correctamente';
             }
         } else {
-            // Es nueva noticia insert
+            // si es nueva noticia insert
             $nuevoId = $noticiaModel->insert($datos);
             if ($nuevoId) {
                 $historialModel->save([
